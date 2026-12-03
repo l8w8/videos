@@ -1,10 +1,10 @@
 # 003 - Mac Studio M5 Ultra 512GB: Local Coding Agents at 512K Context
 
-Companion dataset, reproduction fixture, and turn-level measurements for Episode 003 on [`l8w8` (@l8w8ai)](https://www.youtube.com/@l8w8ai) *(YouTube video link added at release; earlier episodes: [Episode 001 (22 setups)](../001-m5-ultra-22-setup-comparison/) · [Watch Ep 001](https://youtu.be/vF-LUF6kPsE) | [Episode 002 (+63% Native MTP)](../002-m5-ultra-mtp-engine-updates/) · [Watch Ep 002](https://youtu.be/cEOhoBGDTeM))*.
+Companion dataset, reproduction fixture, and turn-level measurements for Episode 003 on [`l8w8` (@l8w8ai)](https://www.youtube.com/@l8w8ai) **[Watch the video on YouTube (9:43)](https://youtu.be/Mr9sj51ccoE)** *(earlier episodes: [Episode 001 (22 setups)](../001-m5-ultra-22-setup-comparison/) · [Watch Ep 001](https://youtu.be/vF-LUF6kPsE) | [Episode 002 (+63% Native MTP)](../002-m5-ultra-mtp-engine-updates/) · [Watch Ep 002](https://youtu.be/cEOhoBGDTeM))*.
 
 `l8w8 - Local AI to own your data`
 
-[![Mac Studio M5 Ultra 512GB: Local Coding Agents at 512K Context](charts/thumbnail-youtube.png)](https://www.youtube.com/@l8w8ai)
+[![Mac Studio M5 Ultra 512GB: Local Coding Agents at 512K Context](charts/thumbnail-youtube.png)](https://youtu.be/Mr9sj51ccoE)
 
 Eight multi-file coding tasks on **Waypoint**, a synthetic Python and TypeScript repository. A clean solve required passing the visible tests, held-out grading tests, and any task-specific checks.
 
