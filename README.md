@@ -32,7 +32,7 @@ Reproducible local-AI benchmarks, exact runtime flags, pinned checksums, and raw
 |---|---|---|---|---|---|
 | 000 | 2026-11 | Channel Intro | l8w8 - Local AI to own your data (Channel Intro) | [Watch (3:32)](https://youtu.be/IKVjweyGQJQ) | Overview |
 | 001 | 2026-11 | Local AI - Apple Silicon | 512GB Mac Studio M5 Ultra: My 22-Setup Local AI Test Run | [Watch (12:24)](https://youtu.be/vF-LUF6kPsE) | [`2026/001-m5-ultra-22-setup-comparison/`](2026/001-m5-ultra-22-setup-comparison/) (`1,760` CSV rows) |
-| 002 | 2026-11 | Local AI - Apple Silicon | 512GB Mac Studio M5 Ultra Part 2: +63% Faster Local AI? (MTP Tested) | [Watch (11:31)](https://youtu.be/cEOhoBGDTeM) | [`2026/002-m5-ultra-mtp-engine-updates/`](2026/002-m5-ultra-mtp-engine-updates/) (`640+` CSV rows) |
+| 002 | 2026-11 | Local AI - Apple Silicon | 512GB Mac Studio M5 Ultra: Making Local AI 63% Faster (DeepSeek & GLM) | [Watch (11:31)](https://youtu.be/cEOhoBGDTeM) | [`2026/002-m5-ultra-mtp-engine-updates/`](2026/002-m5-ultra-mtp-engine-updates/) (`640+` CSV rows) |
 
 ## Technical Notes
 
