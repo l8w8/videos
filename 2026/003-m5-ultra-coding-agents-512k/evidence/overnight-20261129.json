@@ -1,0 +1,275 @@
+{
+  "comparison": {
+    "seeds": {
+      "seed42": {
+        "attempted": 8,
+        "valid": 8,
+        "solved": 8,
+        "median_session_wall_s": 202.9971107825404,
+        "median_completion_tokens": 7316.5,
+        "median_reasoning_tokens": 5262.0,
+        "sum_session_wall_s": 1823.3289116348606,
+        "tasks": {
+          "AG-01": true,
+          "AG-02": true,
+          "AG-03": true,
+          "AG-04": true,
+          "AG-05": true,
+          "AG-06": true,
+          "AG-07": true,
+          "AG-08": true
+        },
+        "stop_reasons": {
+          "solved": 8
+        },
+        "expected": 8,
+        "complete": true
+      },
+      "seed43": {
+        "attempted": 8,
+        "valid": 8,
+        "solved": 8,
+        "median_session_wall_s": 171.40546088496922,
+        "median_completion_tokens": 5475.5,
+        "median_reasoning_tokens": 3869.5,
+        "sum_session_wall_s": 1618.717054472072,
+        "tasks": {
+          "AG-01": true,
+          "AG-02": true,
+          "AG-03": true,
+          "AG-04": true,
+          "AG-05": true,
+          "AG-06": true,
+          "AG-07": true,
+          "AG-08": true
+        },
+        "stop_reasons": {
+          "solved": 8
+        },
+        "expected": 8,
+        "complete": true
+      },
+      "seed44": {
+        "attempted": 8,
+        "valid": 8,
+        "solved": 8,
+        "median_session_wall_s": 179.3548394079553,
+        "median_completion_tokens": 6817.0,
+        "median_reasoning_tokens": 5050.5,
+        "sum_session_wall_s": 1611.9462387389503,
+        "tasks": {
+          "AG-01": true,
+          "AG-02": true,
+          "AG-03": true,
+          "AG-04": true,
+          "AG-05": true,
+          "AG-06": true,
+          "AG-07": true,
+          "AG-08": true
+        },
+        "stop_reasons": {
+          "solved": 8
+        },
+        "expected": 8,
+        "complete": true
+      }
+    },
+    "parallel": {
+      "c3": {
+        "attempted": 3,
+        "valid": 3,
+        "solved": 2,
+        "median_session_wall_s": 376.9272271799855,
+        "median_completion_tokens": 4801,
+        "median_reasoning_tokens": 3026,
+        "sum_session_wall_s": 1114.2218046399066,
+        "tasks": {
+          "AG-01": true,
+          "AG-05": false,
+          "AG-07": true
+        },
+        "stop_reasons": {
+          "solved": 2,
+          "wrong_final": 1
+        },
+        "expected": 3,
+        "complete": true,
+        "peak_active_agent_requests": 3,
+        "peak_summed_prompt_tokens": 434887,
+        "group_wall_s": 542.4083671569824,
+        "group_wall_s_including_setup_and_grading": 569.6854570490541,
+        "sequential_solved": 3,
+        "sequential_session_sum_s": 627.4482274020556,
+        "stagger": [
+          {
+            "slot_idx": 0,
+            "task_id": "AG-01",
+            "solved": true,
+            "stop_reason": "solved",
+            "turns_used": 8,
+            "wall_s": 400.611144038965,
+            "session_started_epoch": 1795981318.4581423,
+            "first_token_epoch": 1795981375.920695,
+            "start_after_prev_first_token_s": null,
+            "first_request_epoch": 1795981324.5456238
+          },
+          {
+            "slot_idx": 1,
+            "task_id": "AG-05",
+            "solved": false,
+            "stop_reason": "wrong_final",
+            "turns_used": 8,
+            "wall_s": 336.68343342095613,
+            "session_started_epoch": 1795981376.0397851,
+            "first_token_epoch": 1795981483.8387833,
+            "start_after_prev_first_token_s": 0.11909008026123047,
+            "first_request_epoch": 1795981380.9732378
+          },
+          {
+            "slot_idx": 2,
+            "task_id": "AG-07",
+            "solved": true,
+            "stop_reason": "solved",
+            "turns_used": 13,
+            "wall_s": 376.9272271799855,
+            "session_started_epoch": 1795981483.9392822,
+            "first_token_epoch": 1795981631.1580453,
+            "start_after_prev_first_token_s": 0.10049891471862793,
+            "first_request_epoch": 1795981488.9179895
+          }
+        ],
+        "clean_solve_speedup": null,
+        "wall_ratio_all_attempts": 1.1567819845604652
+      },
+      "c4": {
+        "attempted": 4,
+        "valid": 4,
+        "solved": 3,
+        "median_session_wall_s": 495.70847843954107,
+        "median_completion_tokens": 5922.0,
+        "median_reasoning_tokens": 4153.0,
+        "sum_session_wall_s": 1879.0887562939897,
+        "tasks": {
+          "AG-01": true,
+          "AG-03": false,
+          "AG-05": true,
+          "AG-07": true
+        },
+        "stop_reasons": {
+          "solved": 3,
+          "wrong_final": 1
+        },
+        "expected": 4,
+        "complete": true,
+        "peak_active_agent_requests": 4,
+        "peak_summed_prompt_tokens": 554283,
+        "group_wall_s": 663.5458209514618,
+        "group_wall_s_including_setup_and_grading": 708.9953715360025,
+        "sequential_solved": 4,
+        "sequential_session_sum_s": 815.1836255940143,
+        "stagger": [
+          {
+            "slot_idx": 0,
+            "task_id": "AG-01",
+            "solved": true,
+            "stop_reason": "solved",
+            "turns_used": 7,
+            "wall_s": 496.98992487590294,
+            "session_started_epoch": 1795981890.4776504,
+            "first_token_epoch": 1795981947.056639,
+            "start_after_prev_first_token_s": null,
+            "first_request_epoch": 1795981895.6632597
+          },
+          {
+            "slot_idx": 1,
+            "task_id": "AG-03",
+            "solved": false,
+            "stop_reason": "wrong_final",
+            "turns_used": 7,
+            "wall_s": 494.88434466009494,
+            "session_started_epoch": 1795981947.3067808,
+            "first_token_epoch": 1795982039.3729925,
+            "start_after_prev_first_token_s": 0.25014185905456543,
+            "first_request_epoch": 1795981952.2507942
+          },
+          {
+            "slot_idx": 2,
+            "task_id": "AG-05",
+            "solved": true,
+            "stop_reason": "solved",
+            "turns_used": 11,
+            "wall_s": 496.5326122189872,
+            "session_started_epoch": 1795982039.4265618,
+            "first_token_epoch": 1795982163.218872,
+            "start_after_prev_first_token_s": 0.05356931686401367,
+            "first_request_epoch": 1795982044.4450727
+          },
+          {
+            "slot_idx": 3,
+            "task_id": "AG-07",
+            "solved": true,
+            "stop_reason": "solved",
+            "turns_used": 9,
+            "wall_s": 390.68187453900464,
+            "session_started_epoch": 1795982163.3415968,
+            "first_token_epoch": 1795982341.0184853,
+            "start_after_prev_first_token_s": 0.12272477149963379,
+            "first_request_epoch": 1795982168.3066843
+          }
+        ],
+        "clean_solve_speedup": null,
+        "wall_ratio_all_attempts": 1.228526500890501
+      }
+    },
+    "effort": {
+      "low50": {
+        "attempted": 8,
+        "valid": 8,
+        "solved": 8,
+        "median_session_wall_s": 128.11127232352737,
+        "median_completion_tokens": 3369.5,
+        "median_reasoning_tokens": 1860.0,
+        "sum_session_wall_s": 1128.5868273790693,
+        "tasks": {
+          "AG-01": true,
+          "AG-02": true,
+          "AG-03": true,
+          "AG-04": true,
+          "AG-05": true,
+          "AG-06": true,
+          "AG-07": true,
+          "AG-08": true
+        },
+        "stop_reasons": {
+          "solved": 8
+        },
+        "expected": 8,
+        "complete": true
+      },
+      "max100": {
+        "attempted": 8,
+        "valid": 8,
+        "solved": 8,
+        "median_session_wall_s": 277.428297288483,
+        "median_completion_tokens": 11436.0,
+        "median_reasoning_tokens": 8685.5,
+        "sum_session_wall_s": 2858.1254897406325,
+        "tasks": {
+          "AG-01": true,
+          "AG-02": true,
+          "AG-03": true,
+          "AG-04": true,
+          "AG-05": true,
+          "AG-06": true,
+          "AG-07": true,
+          "AG-08": true
+        },
+        "stop_reasons": {
+          "solved": 8
+        },
+        "expected": 8,
+        "complete": true
+      }
+    }
+  }
+}

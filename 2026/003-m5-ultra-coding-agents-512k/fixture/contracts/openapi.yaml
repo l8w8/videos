@@ -1,0 +1,23 @@
+openapi: 3.1.0
+info:
+  title: Waypoint merchant report adapter
+  version: 0.1.0
+paths:
+  /reports/{tenant}:
+    get:
+      parameters:
+        - name: tenant
+          in: path
+          required: true
+          schema: {type: string, pattern: '^[a-z][a-z0-9-]*$'}
+        - name: state
+          in: query
+          required: true
+          schema: {type: string, enum: [queued, ready, failed]}
+      responses:
+        '200':
+          description: Stable list of report rows
+        '400':
+          description: Invalid exact state filter
+        '403':
+          description: Caller lacks tenant-scoped report permission

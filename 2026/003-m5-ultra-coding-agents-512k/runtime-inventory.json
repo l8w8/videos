@@ -1,0 +1,37 @@
+{
+  "model_arms": {
+    "M1": "DeepSeek-V4.1-Flash-1017-oQ4e-mtp-8080db6",
+    "M2": "GLM-5.3-Flash-UD-Q6_K_XL-a38483c",
+    "M3": "Muse-Spark-Open-816B-A42B-oQ3e-b4ce3d8"
+  },
+  "oMLX": {
+    "version": "0.8.4",
+    "release_commit": "bc55984ab090682c2ea90876f5e64afe5cfd67a4",
+    "published_and_verified_sha256": "445c3d42b1ac5dbdd1d8f1eadca0ad4e35dded846026b3ca3d8537dd7ce08a0b",
+    "executable_sha256": "e18341d8330e3804970db1cf92b20e9c850fae9043af9d0fe43e3e107e011584"
+  },
+  "llama.cpp": {
+    "stable_release": "v1.1.0",
+    "build_commit": "171527522610996f5f0acf12334e185156ca8f44",
+    "published_and_verified_sha256": "70311c4751ed3221e63f47769327dd088d7400f76dcfb81c66ec843db165814d",
+    "executable_sha256": "efc5ce8b125ba4aecb4e18381a916fd4ccbac944ec45319403a0c5f7d77605e2"
+  },
+  "Pi": {
+    "version": "1.6.1",
+    "package": "@earendil-works/pi-coding-agent",
+    "source_commit": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
+    "registry_integrity": "sha512-+VSb95N4PB+G7TLceg7wkbJT31BEeIBnUT9500g9a1rOsCx78CUw1YFGtLcRhS6jj8pdfm0fFwrakrMLu6lVAQ=="
+  },
+  "OpenCode": {
+    "version": "2.0.25",
+    "package": "@opencode/cli",
+    "source_tag_commit": "b44eea9e204024db2b480a136ece29d790d5f593",
+    "executable_sha256": "80e71850636ec3e1dbac78f53d863c4dc0c0de6d6049daa5687852fa483319fc"
+  },
+  "DeepSeekHarness": {
+    "version": "0.2.2-rc.5",
+    "package": "@deepseek-ai/dsh",
+    "tarball_sha256": "67da5a3c458f46cd278e0eec6ad0e3a44e99fd13087c6f11a1b362268900a52c",
+    "registry_integrity": "sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw=="
+  }
+}

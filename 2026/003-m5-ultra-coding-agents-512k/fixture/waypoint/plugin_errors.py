@@ -1,0 +1,2 @@
+class PluginError(ValueError):
+    pass
