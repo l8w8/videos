@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why 2x Faster Decoding Only Saved 16% on 512K Local Coding Agents | l8w8</title>
+  <meta name="description" content="Measured on a Mac Studio M5 Ultra 512 GB: Native MTP doubled warm decode at 512K (98.9 tok/s on DeepSeek, 47.1 on GLM), yet total coding-agent time only dropped 7-16% because reading context took 45-76% of wall time. Plus a 1-line OpenCode config fix that saved 2-4 minutes per task." />
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #0f172a; --fg2: #334155; --muted: #64748b;
+      --surface: #f8fafc; --border: #e2e8f0; --code-bg: #f1f5f9;
+      --blue: #2563eb; --green: #059669; --red: #dc2626; --ochre: #b45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070B15; --fg: #F8FAFC; --fg2: #CBD5E1; --muted: #94A3B8;
+        --surface: #0F182C; --border: rgba(148,163,184,0.22); --code-bg: #111C33;
+        --blue: #60A5FA; --green: #4AA67F; --red: #E07A6E; --ochre: #D49B42;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17.5px/1.7 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    article { max-width: 780px; margin: 0 auto; padding: 44px 22px 84px; }
+    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ochre); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; margin: 10px 0 12px; }
+    .meta { font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+    h2 { font-size: 23px; line-height: 1.3; margin: 36px 0 12px; letter-spacing: -0.01em; }
+    p { color: var(--fg2); margin: 14px 0; }
+    ul, ol { color: var(--fg2); padding-left: 22px; }
+    li { margin: 8px 0; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--code-bg); padding: 2px 6px; border-radius: 5px; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.5; }
+    figure { margin: 26px 0; }
+    figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; font-family: ui-monospace, Menlo, monospace; }
+    .callout { background: var(--surface); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 24px 0; }
+    .footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<article>
+  <div class="kicker">l8w8 - Local AI to own your data</div>
+  <h1>Why 2x Faster Decoding Only Saved 16% on 512K Local Coding Agents</h1>
+  <div class="meta">Measured Nov-Dec 2026 · Mac Studio M5 Ultra 512 GB · oMLX 0.8.4 &amp; llama.cpp b12774 · MIT / CC BY 4.0</div>
+
+  <p>Single-prompt <code>tok/s</code> benchmarks make local coding-agent performance look deceptively simple. Turn on Native Multi-Token Prediction (MTP) on a Mac Studio M5 Ultra 512 GB and warm decode roughly doubles even at <strong>512K context</strong>: <strong>DeepSeek V4.1 Flash</strong> jumps from <code>45.2</code> to <code>98.9 tok/s</code> on <code>oMLX 0.8.4</code>, and <strong>GLM 5.3 Flash</strong> jumps from <code>23.0</code> to <code>47.1 tok/s</code> on <code>llama.cpp b12774</code>.</p>
+
+  <p>Yet when I ran real multi-turn terminal coding agents (<strong>Pi 1.6.1</strong>, <strong>OpenCode 2.0.25</strong>, and <strong>DeepSeek Harness 0.2.2-rc.5</strong>) on eight multi-file Python and TypeScript tasks inside a network-isolated Linux sandbox, doubling decode speed cut matched total session wall time by only <strong>16.0%</strong> on DeepSeek (<code>7.7%</code> at 512K) and <strong>7.4%</strong> on GLM (<code>2.4%</code> at 512K).</p>
+
+  <figure>
+    <img src="../charts/ep003-session-time-breakdown.png" alt="Why 2x faster typing with MTP saves only 16% of real coding-agent session time: reading context takes 45% on DeepSeek and 76% on GLM" />
+    <figcaption>Actual wall-minute breakdown across 4 matched coding-agent tasks in Pi on Mac Studio M5 Ultra 512 GB. Reading context (prefill) consumed 45% of DeepSeek's wall time and 76% of GLM's.</figcaption>
+  </figure>
+
+  <h2>1. Past 128K Context, Cold Prefill and Cache Reuse Dominate</h2>
+  <p>Real coding agents read repositories, run tests, inspect tracebacks, and edit multiple files over 8 to 16 turns. Every turn re-sends the growing conversation history. To measure the ceiling honestly, I ran 15 controlled six-turn ladders and 64 graded Pi coding sessions starting at exact native prompt sizes of <strong>393,216 (384K)</strong> and <strong>524,288 (512K)</strong> tokens with zero cached tokens at start.</p>
+
+  <figure>
+    <img src="../charts/ep003-384k-512k-first-token.png" alt="First token wait at 384K and 512K starting context across DeepSeek V4.1 Flash, GLM 5.3 Flash, and Muse Spark Open 816B" />
+    <figcaption>Controlled six-turn first-token latency at exact 384K and 512K starting prompts (zero cached tokens on turn 1, >99% prefix reuse on follow-ups).</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Model in Pi</th>
+        <th class="num">384K solves / med</th>
+        <th class="num">512K solves / med</th>
+        <th class="num">512K cold TTFT</th>
+        <th class="num">512K cached TTFT</th>
+        <th class="num">512K warm tok/s</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>DeepSeek V4.1 Flash</strong> (<code>oMLX 0.8.4</code> + MTP)</td>
+        <td class="num"><strong>8/8</strong> · 6m 33s</td>
+        <td class="num"><strong>8/8</strong> · 8m 30s</td>
+        <td class="num"><strong>5m 56s</strong></td>
+        <td class="num"><strong>7.5s</strong></td>
+        <td class="num"><strong>98.9</strong></td>
+      </tr>
+      <tr>
+        <td><strong>GLM 5.3 Flash</strong> (<code>llama.cpp b12774</code> + MTP)</td>
+        <td class="num">7/8 · 16m 54s</td>
+        <td class="num">6/8 · 21m 51s</td>
+        <td class="num">19m 52s</td>
+        <td class="num">9.6s</td>
+        <td class="num">47.1</td>
+      </tr>
+      <tr>
+        <td><strong>Muse Spark Open 816B</strong> (<code>oMLX 0.8.4</code>)</td>
+        <td class="num">6/8 · 28m 14s</td>
+        <td class="num">7/8 · 39m 15s</td>
+        <td class="num">21m 27s</td>
+        <td class="num">21.0s</td>
+        <td class="num">12.3</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Once the prefix cache warmed (&gt;99% token reuse on follow-ups), a 512K follow-up dropped from <strong>5m 56s</strong> to <strong>7.5s</strong> on DeepSeek and from <strong>19m 52s</strong> to <strong>9.6s</strong> on GLM. Across all 64 Pi sessions, prompts grew as high as <strong>582,983 tokens</strong> with zero automatic compactions and <strong>100% Normal macOS memory pressure</strong> (9,002 samples, zero swap growth; median session-average package power <code>136 W</code> DeepSeek, <code>113 W</code> GLM, <code>156 W</code> Muse).</p>
+
+  <h2>2. The 1-Line OpenCode Setting That Saved 2 to 4 Minutes Per Task</h2>
+  <p>Comparing three coding-agent harnesses on the exact same DeepSeek V4.1 Flash setup (~100K-165K starting prompts) turned up an immediate, fixable local-LLM trap. By default, <strong>OpenCode 2.0.25</strong> fires a background session-title request carrying the entire initial <code>100.5K-155.5K</code> prompt just to generate at most 15 tokens of title text.</p>
+
+  <p>That single duplicate prefill added <code>280.4s</code> of summed API prefill across 4 DeepSeek tasks and <code>995.7s</code> across 4 GLM tasks. Turning background titles off in <code>opencode.json</code> fixed it immediately:</p>
+
+  <pre>{
+  "agents": {
+    "title": {
+      "disabled": true
+    }
+  }
+}</pre>
+
+  <figure>
+    <img src="../charts/ep003-harnesses-opencode-tip.png" alt="Pi vs OpenCode vs DeepSeek Harness on identical DeepSeek V4.1 Flash tasks, plus the OpenCode JSON snippet to disable background title calls" />
+    <figcaption>Matched 8-task DeepSeek harness comparison (~100K-165K starting prompts). Disabling OpenCode background title calls cut median wall time from 4.8m to 3.0m on DeepSeek (3.1m across all 8) and 9.1m to 5.2m on GLM.</figcaption>
+  </figure>
+
+  <h2>3. Three Real Operational Limits I Hit Along the Way</h2>
+  <ol>
+    <li><strong>Manual compaction is expensive when it fires:</strong> Triggering Pi compaction on GLM at <code>301,640</code> estimated tokens took <strong>10m 6s</strong> (<code>606.3s</code>) for the summary call, followed by an uncached <code>39,067</code>-token continuation that took another <strong>81s</strong> to first token before recovering prefix caching and passing all checks.</li>
+    <li><strong>SSD prefix-cache sizing breaks silently if too small:</strong> On Muse Spark 816B, each serialized 2,048-token boundary page on disk carried <code>~496 MiB</code> of rotating-window state. A <code>64 GiB</code> SSD cache budget evicted the shared prefix chain around ~270K tokens and forced full <code>473-504s</code> cold re-prefills. Raising the SSD cache to <code>128 GiB</code> (256K) and <code>192 GiB</code> (384K-512K) restored <code>98.4-99.3%</code> hit rates cleanly.</li>
+    <li><strong>Parallel agents and reasoning effort:</strong> On original contexts (aggressive memory guard), DeepSeek + Pi solved <code>8/8</code> across three seeds (<code>42/43/44</code>) and across Low (<code>2.1m</code>), High (<code>3.4m</code>), and Max (<code>4.6m</code>) effort. Two staggered agents solved <code>2/2</code> cleanly in <code>5m 9s</code> (vs <code>5m 31s</code> sequential), while 3- and 4-agent groups each missed one task (<code>2/3</code>, <code>3/4</code>).</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Reproduce Everything Yourself (MIT Fixture + CC BY 4.0 Data):</strong><br/>
+    &bull; Full Episode 003 dataset, Waypoint MIT fixture, held-out grading suite &amp; 38 evidence files: <a href="https://github.com/l8w8/videos/tree/main/2026/003-m5-ultra-coding-agents-512k">github.com/l8w8/videos/tree/main/2026/003-m5-ultra-coding-agents-512k</a><br/>
+    &bull; 9-minute visual walkthrough on YouTube: <a href="https://youtu.be/Mr9sj51ccoE">youtu.be/Mr9sj51ccoE</a><br/>
+    &bull; Earlier episodes: <a href="https://youtu.be/vF-LUF6kPsE">Part 1 (22 Setups)</a> &middot; <a href="https://youtu.be/cEOhoBGDTeM">Part 2 (+63% Native MTP)</a>
+  </div>
+
+  <div class="footer">
+    <a href="../">&larr; All l8w8 Technical Notes</a> &nbsp;&middot;&nbsp; <a href="https://www.youtube.com/@l8w8ai">YouTube (@l8w8ai)</a> &nbsp;&middot;&nbsp; <a href="https://github.com/l8w8/videos">GitHub (l8w8/videos)</a>
+  </div>
+</article>
+</body>
+</html>

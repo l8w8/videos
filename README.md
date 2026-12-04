@@ -41,6 +41,7 @@ Reproducible local-AI benchmarks, exact runtime flags, pinned checksums, and raw
 
 ## Technical Notes
 
+- [Why 2x Faster Decoding Only Saved 16% on 512K Local Coding Agents](https://l8w8.github.io/videos/local-coding-agents-512k-prefill-trap/)
 - [Why JSON Escaping Broke llama.cpp Prompt Lookup (79% to 11%), While Native MTP Hit +63%](https://l8w8.github.io/videos/json-escaping-prompt-lookup-vs-mtp/)
 
 ## Repository Structure
