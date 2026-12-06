@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>128 GB vs 256 GB vs 512 GB Local Coding Agents: Strix Halo vs Mac Studio | l8w8</title>
+  <meta name="description" content="66 graded offline coding-agent runs across 1x 128 GB AMD Strix Halo (~$4,000 / €4,300), 2x clustered into 256 GB (~$8,000), and a Mac Studio M5 Ultra capped strictly to 256 GB (~$11,300 / €13,000) vs 512 GB. Includes matched-weight 128K physics, NVMe SSD streaming, 10 GbE vs paced USB4 v2, parallel agents, and Wh per solve." />
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #0f172a; --fg2: #334155; --muted: #64748b;
+      --surface: #f8fafc; --border: #e2e8f0; --code-bg: #f1f5f9;
+      --blue: #2563eb; --green: #059669; --red: #dc2626; --ochre: #b45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070B15; --fg: #F8FAFC; --fg2: #CBD5E1; --muted: #94A3B8;
+        --surface: #0F182C; --border: rgba(148,163,184,0.22); --code-bg: #111C33;
+        --blue: #60A5FA; --green: #4AA67F; --red: #E07A6E; --ochre: #D49B42;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17.5px/1.7 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    article { max-width: 780px; margin: 0 auto; padding: 44px 22px 84px; }
+    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ochre); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+    h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; margin: 10px 0 12px; }
+    .meta { font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+    h2 { font-size: 23px; line-height: 1.3; margin: 36px 0 12px; letter-spacing: -0.01em; }
+    p { color: var(--fg2); margin: 14px 0; }
+    ul, ol { color: var(--fg2); padding-left: 22px; }
+    li { margin: 8px 0; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--code-bg); padding: 2px 6px; border-radius: 5px; }
+    figure { margin: 26px 0; }
+    figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; font-family: ui-monospace, Menlo, monospace; }
+    .callout { background: var(--surface); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 24px 0; }
+    .footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<article>
+  <div class="kicker">l8w8 - Local AI to own your data</div>
+  <h1>128 GB vs 256 GB vs 512 GB Local Coding Agents: AMD Strix Halo vs Mac Studio M5 Ultra</h1>
+  <div class="meta">Measured Dec 2026 · 66 graded Pi tasks · Seed 42 · MIT / CC BY 4.0</div>
+
+  <p>A Mac Studio M5 Ultra 512 GB with a 2 TB SSD costs roughly <strong>$22,800</strong> (<code>€25,600</code> incl. VAT in Europe). After publishing <a href="../local-coding-agents-512k-prefill-trap/">512K coding-agent results on that machine</a>, the most common question was simple: how much real coding-agent capability do you keep if you step down to <strong>256 GB</strong> or a single <strong>128 GB</strong> box?</p>
+
+  <p>To measure this fairly, I ran the exact same <strong>8 offline multi-file Python and TypeScript engineering tasks</strong> in <strong>Pi 1.6.1</strong> (hidden acceptance tests, fixed seed 42) across three lower-cost tiers: a single <strong>128 GB MinisForum MS-S1 MAX</strong> (<code>~$4,000</code> / <code>€4,300</code> incl. VAT, 2 TB NVMe), <strong>two identical boxes clustered into 256 GB</strong> (<code>~$8,000</code>), and my <strong>Mac Studio M5 Ultra capped strictly to 256 GB</strong> (36-core CPU / 80-core GPU / 2 TB NVMe SKU <code>~$11,300</code> / <code>€13,000</code> incl. VAT).</p>
+
+  <div class="callout">
+    <strong>Honest limit:</strong> I tested the 256 GB Mac tier by setting <code>sysctl iogpu.wired_limit_mb=245760</code> (240 GB wired cap) on my 512 GB M5 Ultra plus a hard <code>&lt;= 236 GB</code> process footprint/RSS gate. Peak Mac memory stayed at <strong>234.2 GB</strong> with <strong>zero swap</strong> across every run.
+  </div>
+
+  <h2>1. Best-on-Tier Showdown: A Single 128 GB Strix Halo Beat Both 256 GB Mac Setups on Accuracy</h2>
+  <p>Every tier ran the strongest coding models that actually fit inside its memory budget with full multi-turn agent context:</p>
+
+  <figure>
+    <img src="../charts/ep004-best-on-tier-showdown.png" alt="Best-on-tier coding showdown across 128 GB, 256 GB, and 512 GB tiers on 8 offline Pi tasks" />
+    <figcaption>Best-on-tier solves out of 8, median wall time, and peak RAM (binary GB) across all 7 tested setups at seed 42.</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Model &amp; Runtime</th>
+        <th class="num">Solved</th>
+        <th class="num">Median</th>
+        <th class="num">Peak RAM</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>M5 Ultra 512 GB (Ep 3 Ref)</td>
+        <td>DeepSeek V4.1 Flash (<code>oQ4e + MTP</code>, oMLX 0.8.4)</td>
+        <td class="num"><strong>8/8</strong></td>
+        <td class="num"><strong>2.8m</strong></td>
+        <td class="num">419.0 GB</td>
+      </tr>
+      <tr>
+        <td>M5 Ultra 256 GB Cap</td>
+        <td>DeepSeek V4.1 Flash (<code>oQ2e-mtp</code>, oMLX 0.8.5)</td>
+        <td class="num">6/8</td>
+        <td class="num"><strong>2.5m</strong></td>
+        <td class="num">234.2 GB</td>
+      </tr>
+      <tr>
+        <td>M5 Ultra 256 GB Cap</td>
+        <td>GLM 5.3 Flash (<code>UD-IQ4_XS</code>, llama.cpp Metal)</td>
+        <td class="num">6/8</td>
+        <td class="num">5.2m</td>
+        <td class="num">156.5 GB</td>
+      </tr>
+      <tr>
+        <td>2x Strix Halo 256 GB Cluster</td>
+        <td>DeepSeek V4.1 Flash (<code>Q2</code>, DS4-TP ROCm 10)</td>
+        <td class="num"><strong>8/8</strong></td>
+        <td class="num">20.7m</td>
+        <td class="num">86.2 GB/node</td>
+      </tr>
+      <tr>
+        <td>1x Strix Halo 128 GB Solo</td>
+        <td>Inkling 2 Mini (<code>UD-Q4_K_XL</code>, AMD Loom 0.3.0)</td>
+        <td class="num"><strong>7/8</strong></td>
+        <td class="num">4.6m</td>
+        <td class="num">72.9 GB</td>
+      </tr>
+      <tr>
+        <td>1x Strix Halo 128 GB Solo</td>
+        <td>Qwen 3.8 Flash Next v2 (Halogen 0.20.7 + MTP)</td>
+        <td class="num">6/8</td>
+        <td class="num">3.2m</td>
+        <td class="num">34.6 GB</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Two results stood out immediately. First, on a single <code>~$4,000</code> 128 GB Strix Halo box, Thinking Machines' looped-transformer <strong>Inkling 2 Mini</strong> on AMD Loom solved <strong>7/8</strong> tasks in a <code>4.6m</code> median (<code>50.6 tok/s</code>, <code>0.7s</code> cached Pi follow-ups at <code>99.8%</code> reuse), beating both 256 GB Mac setups on accuracy while staying completely resident in <code>72.9 GB</code> of RAM. Second, the <strong>2x Strix Halo 256 GB cluster</strong> running resident DeepSeek V4.1 Flash Q2 on DS4-TP was the only non-512 GB setup to hit <strong>8/8</strong>, though at a <code>20.7m</code> median.</p>
+
+  <h2>2. Same-Model Physics: Where M5 Ultra Pulls Furthest Ahead</h2>
+  <p>Running identical verified GGUF weights across hardware tiers isolates pure silicon speed:</p>
+
+  <figure>
+    <img src="../charts/ep004-same-model-physics.png" alt="Matched-weight 128K cold prompt read and warm decode comparison between Mac Studio M5 Ultra and 1x/2x AMD Strix Halo" />
+    <figcaption>Identical GGUF weights at 128K starting context: cold first-token wait (left) and warm decode throughput (right).</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>256 GB-class GLM 5.3 Flash (<code>UD-IQ4_XS</code>):</strong> Cold 128K read took <strong>4m 18s</strong> on M5 Ultra vs <strong>25m 19s</strong> on 2x clustered Strix Halo (<strong>5.9x faster</strong>), with warm decode at <strong>68.3</strong> vs <strong>13.4 tok/s</strong> (<strong>5.1x faster</strong>).</li>
+    <li><strong>128 GB-class Qwen 3.8 Flash Next (<code>UD-IQ4_XS</code>):</strong> Cold 128K read took <strong>1m 52s</strong> on M5 Ultra vs <strong>8m 03s</strong> on one Strix Halo (<strong>4.3x faster</strong>), with warm decode at <strong>89.5</strong> vs <strong>29.2 tok/s</strong> (<strong>3.1x faster</strong>).</li>
+  </ul>
+
+  <h2>3. Can 128 GB Stream 550B DeepSeek Off NVMe SSD?</h2>
+  <p>To test the common claim that NVMe expert streaming eliminates the need for 256 GB RAM, I ran the exact same DeepSeek V4.1 Flash Q2 checkpoint across 4 matched coding tasks resident across 2 Strix Halo nodes vs. streamed off NVMe on 1 Strix Halo node:</p>
+
+  <figure>
+    <img src="../charts/ep004-ssd-streaming-mythbuster.png" alt="550B DeepSeek V4.1 Flash resident RAM vs NVMe SSD streaming on 128 GB Strix Halo" />
+    <figcaption>Four matched coding tasks on DeepSeek V4.1 Flash: M5 Ultra 256 GB cap (resident), 2x Strix Halo cluster (resident), and 1x Strix Halo 128 GB streaming experts off NVMe.</figcaption>
+  </figure>
+
+  <p>NVMe streaming booted and solved <code>3/4</code> tasks, but cold 128K reading stretched from <strong>8m 03s</strong> (resident cluster) to <strong>53m 00s</strong>, decode dropped to <strong>5.7 tok/s</strong>, clean solves took a <strong>79.4-minute median</strong>, and the fourth task hit the 90-minute safety limit. Resident 128 GB models (Inkling 2 Mini or Qwen 3.8) are far better suited to interactive coding agents.</p>
+
+  <h2>4. Interconnect (10 GbE vs. USB4 v2), Parallel Agents, and Energy</h2>
+  <figure>
+    <img src="../charts/ep004-cluster-tax-usb4-parallel.png" alt="10 GbE vs rear USB4 v2 interconnect throughput and two parallel coding agents wall time" />
+    <figcaption>Measured bidirectional link stability on 2x MS-S1 MAX (top) and combined wall time for 2 parallel coding agents (bottom).</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Direct 10 GbE vs. Rear USB4 v2:</strong> Direct 10 GbE delivered <code>13.3 Gb/s</code> combined with zero retransmits (<code>8m 03s</code> cold 128K). Unpaced rear USB4 v2 triggered RX errors; pacing to <code>8 Gb/s</code> per direction held <code>15.3 Gb/s</code> cleanly and cut cold 128K wait by <strong>11.5%</strong> (down to <code>7m 07s</code>) on a warmed retry.</li>
+    <li><strong>Two parallel coding agents (all 2/2 solved):</strong> Running two Strix Halo boxes independently (one Inkling agent per box, zero network contention) solved both tasks in <strong>4m 26s</strong>, vs <strong>32m 15s</strong> serialized on the single-slot DeepSeek cluster, and <strong>3m 24s</strong> staggered on one 256 GB M5 Ultra.</li>
+    <li><strong>Energy per solved task:</strong> M5 Ultra 256 GB Cap used <strong>5.3 Wh/solve</strong> (<code>1.4 W</code> idle, <code>91.2 W</code> load, near-silent), 1x Strix Halo 128 GB used <strong>9.5 Wh/solve</strong> on Inkling / <code>8.4 Wh</code> on Qwen (<code>16.2 W</code> idle, <code>99.8 W</code> load), and the 2x Strix Halo cluster used <strong>78.8 Wh/solve</strong> on DeepSeek / <code>118.1 Wh</code> on GLM (<code>26.0 W</code> idle, <code>192.0 W</code> combined load).</li>
+  </ul>
+
+  <div class="footer">
+    <strong>Full data &amp; reproduction:</strong> All 66 task results, turn-level CSVs, memory-cap receipts, and runtime flags live in <a href="https://github.com/l8w8/videos/tree/main/2026/004-256gb-m5-ultra-vs-strix-halo">github.com/l8w8/videos/2026/004-256gb-m5-ultra-vs-strix-halo</a> (MIT / CC BY 4.0). Companion 13-minute walkthrough launching on <a href="https://www.youtube.com/@l8w8ai">youtube.com/@l8w8ai</a>.
+  </div>
+</article>
+</body>
+</html>

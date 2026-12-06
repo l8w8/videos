@@ -1,0 +1,950 @@
+{
+  "preflight": [
+    {
+      "arm": "C256-DS",
+      "attempt": "C256-DS-retry1",
+      "probe": "admit",
+      "pi_smoke_solved": null,
+      "pi_requests": null,
+      "pi_wall_s": null,
+      "context_admitted": true,
+      "retrieval_passed": true,
+      "prompt_tokens": 131132,
+      "generation_ttft_s": 487.5191,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 86.20318603515625
+        },
+        {
+          "gtt": 86.20513916015625
+        }
+      ]
+    },
+    {
+      "arm": "C256-DS",
+      "attempt": "C256-DS-retry1",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 42.64171464700121,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 86.10357666015625
+        },
+        {
+          "gtt": 86.10552978515625
+        }
+      ]
+    },
+    {
+      "arm": "C256-GLM",
+      "attempt": "C256-GLM-retry-b12973",
+      "probe": "admit",
+      "pi_smoke_solved": null,
+      "pi_requests": null,
+      "pi_wall_s": null,
+      "context_admitted": true,
+      "retrieval_passed": true,
+      "prompt_tokens": 131052,
+      "generation_ttft_s": 1505.3294,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 75.63506698608398
+        },
+        {
+          "gtt": 78.64514541625977
+        }
+      ]
+    },
+    {
+      "arm": "C256-GLM",
+      "attempt": "C256-GLM-retry-b12973",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 23.730852234999475,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 75.66343307495117
+        },
+        {
+          "gtt": 78.64514541625977
+        }
+      ]
+    },
+    {
+      "arm": "M256-DS",
+      "attempt": "M256-DS-retry-0.8.5",
+      "probe": "admit",
+      "pi_smoke_solved": null,
+      "pi_requests": null,
+      "pi_wall_s": null,
+      "context_admitted": true,
+      "retrieval_passed": true,
+      "prompt_tokens": 131044,
+      "generation_ttft_s": 29.5777,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 187.02221354842186,
+          "lifetime_peak_phys_footprint": 187.7667966336012,
+          "rss": 189.4631805419922
+        }
+      ]
+    },
+    {
+      "arm": "M256-DS",
+      "attempt": "M256-DS-retry-0.8.5",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 27.373255243997846,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 178.76120177656412,
+          "lifetime_peak_phys_footprint": 180.6245292276144,
+          "rss": 179.02554321289062
+        }
+      ]
+    },
+    {
+      "arm": "M256-GLM",
+      "attempt": "M256-GLM-retry-b12973",
+      "probe": "admit",
+      "pi_smoke_solved": null,
+      "pi_requests": null,
+      "pi_wall_s": null,
+      "context_admitted": true,
+      "retrieval_passed": true,
+      "prompt_tokens": 131052,
+      "generation_ttft_s": 258.2105,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 8.198781035840511,
+          "lifetime_peak_phys_footprint": 8.198781035840511,
+          "rss": 153.04258728027344
+        }
+      ]
+    },
+    {
+      "arm": "M256-GLM",
+      "attempt": "M256-GLM-retry-b12973",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 13.971028587002365,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 7.664540067315102,
+          "lifetime_peak_phys_footprint": 7.667042508721352,
+          "rss": 152.49574279785156
+        }
+      ]
+    },
+    {
+      "arm": "M256-QW",
+      "attempt": "M256-QW-retry-b12973",
+      "probe": "admit",
+      "pi_smoke_solved": null,
+      "pi_requests": null,
+      "pi_wall_s": null,
+      "context_admitted": true,
+      "retrieval_passed": true,
+      "prompt_tokens": 131114,
+      "generation_ttft_s": 112.0643,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 11.303387679159641,
+          "lifetime_peak_phys_footprint": 11.303982771933079,
+          "rss": 75.1412353515625
+        }
+      ]
+    },
+    {
+      "arm": "M256-QW",
+      "attempt": "M256-QW-retry-b12973",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 6,
+      "pi_wall_s": 18.69969306999701,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "phys_footprint": 10.285091698169708,
+          "lifetime_peak_phys_footprint": 10.52659273147583,
+          "rss": 72.80587768554688
+        }
+      ]
+    },
+    {
+      "arm": "S128-DS-SSD",
+      "attempt": "S128-DS-SSD-retry2",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 599.5459650060002,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 78.86923217773438
+        }
+      ]
+    },
+    {
+      "arm": "S128-DS-SSD",
+      "attempt": "S128-DS-SSD-retry3",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 374.9534234120001,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 90.86923217773438
+        }
+      ]
+    },
+    {
+      "arm": "S128-INK",
+      "attempt": "S128-INK",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 5,
+      "pi_wall_s": 19.95904813999732,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 24.822288513183594
+        }
+      ]
+    },
+    {
+      "arm": "S128-QW",
+      "attempt": "S128-QW",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 5,
+      "pi_wall_s": 31.838280469000892,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 34.56142807006836
+        }
+      ]
+    },
+    {
+      "arm": "S128-QW-CTRL",
+      "attempt": "S128-QW-CTRL-retry-b12973",
+      "probe": "smoke",
+      "pi_smoke_solved": true,
+      "pi_requests": 4,
+      "pi_wall_s": 22.06580753900198,
+      "context_admitted": null,
+      "retrieval_passed": null,
+      "prompt_tokens": null,
+      "generation_ttft_s": null,
+      "memory_gate_passed": true,
+      "per_node_peaks": [
+        {
+          "gtt": 72.32897186279297
+        }
+      ]
+    }
+  ],
+  "rocm_rpc_cancellation": [
+    {
+      "closed_after_generated_token_s": 1.4030021320213564,
+      "followup_s": 3.2840942890034057,
+      "followup_contract_passed": true,
+      "followup_finish_reason": "stop"
+    }
+  ],
+  "arms": [
+    {
+      "arm": "M256-GLM",
+      "tier": "m5u256",
+      "model": "GLM 5.3 Flash UD-IQ4_XS",
+      "engine": "llama.cpp b12973 Metal",
+      "solved": 6,
+      "tasks": 8,
+      "scored": 7,
+      "median_min": 5.244345991533312,
+      "cold_128k_s": 258.2374,
+      "warm_decode_tps": 68.27,
+      "peak_gib": 156.5219268798828,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "M256-DS",
+      "tier": "m5u256",
+      "model": "DeepSeek V4.1 Flash 1017 oQ2e-mtp",
+      "engine": "oMLX 0.8.5",
+      "solved": 6,
+      "tasks": 8,
+      "scored": 8,
+      "median_min": 2.4821334889499362,
+      "cold_128k_s": 26.5458,
+      "warm_decode_tps": 188.78,
+      "peak_gib": 234.20558166503906,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "M256-QW",
+      "tier": "m5u256",
+      "model": "Qwen 3.8 Flash Next UD-IQ4_XS",
+      "engine": "llama.cpp b12973 Metal",
+      "solved": 2,
+      "tasks": 4,
+      "scored": 4,
+      "median_min": 4.369933359916649,
+      "cold_128k_s": 112.4264,
+      "warm_decode_tps": 89.48,
+      "peak_gib": 84.12905883789062,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "S128-QW",
+      "tier": "sh128",
+      "model": "Qwen 3.8 Flash Next v2",
+      "engine": "Halogen 0.20.7 + MTP",
+      "solved": 6,
+      "tasks": 8,
+      "scored": 8,
+      "median_min": 3.2413927426999485,
+      "cold_128k_s": 73.2655,
+      "warm_decode_tps": 95.07,
+      "peak_gib": 34.56142807006836,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "S128-INK",
+      "tier": "sh128",
+      "model": "Inkling 2 Mini UD-Q4_K_XL",
+      "engine": "AMD Loom 0.3.0 + DSpark",
+      "solved": 7,
+      "tasks": 8,
+      "scored": 8,
+      "median_min": 4.586843671816678,
+      "cold_128k_s": 97.556,
+      "warm_decode_tps": 50.56,
+      "peak_gib": 72.88481903076172,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "S128-QW-CTRL",
+      "tier": "sh128",
+      "model": "Qwen 3.8 Flash Next UD-IQ4_XS",
+      "engine": "llama.cpp b12973 ROCm",
+      "solved": 3,
+      "tasks": 4,
+      "scored": 4,
+      "median_min": 16.621221252775044,
+      "cold_128k_s": 483.3907,
+      "warm_decode_tps": 29.24,
+      "peak_gib": 72.4348258972168,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "S128-DS-SSD",
+      "tier": "sh128",
+      "model": "DeepSeek V4.1 Flash 1017 Q2",
+      "engine": "DS4 ROCm 10 SSD streaming",
+      "solved": 3,
+      "tasks": 4,
+      "scored": 3,
+      "median_min": 79.43170371763335,
+      "cold_128k_s": 3179.3841,
+      "warm_decode_tps": 6.93,
+      "peak_gib": 90.91610717773438,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "C256-DS",
+      "tier": "sh256",
+      "model": "DeepSeek V4.1 Flash 1017 Q2",
+      "engine": "DS4-TP ROCm 10",
+      "solved": 8,
+      "tasks": 8,
+      "scored": 8,
+      "median_min": 20.672231005025,
+      "cold_128k_s": 482.5709,
+      "warm_decode_tps": 16.44,
+      "peak_gib": 86.20513916015625,
+      "checkpoint_complete": true
+    },
+    {
+      "arm": "C256-GLM",
+      "tier": "sh256",
+      "model": "GLM 5.3 Flash UD-IQ4_XS",
+      "engine": "llama.cpp b12973 ROCm RPC",
+      "solved": 6,
+      "tasks": 8,
+      "scored": 8,
+      "median_min": 26.058644269124972,
+      "cold_128k_s": 1519.0014,
+      "warm_decode_tps": 13.36,
+      "peak_gib": 78.79237747192383,
+      "checkpoint_complete": true
+    }
+  ],
+  "ladder": {
+    "M256-GLM": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 258.2374,
+        "warm_ttft_s": 7.4367,
+        "warm_decode_tps": 68.27,
+        "cold_prompt_tokens": 131019
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 62.3773,
+        "warm_ttft_s": 6.9658,
+        "warm_decode_tps": 72.73,
+        "cold_prompt_tokens": 32713
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 126.6637,
+        "warm_ttft_s": 7.0698,
+        "warm_decode_tps": 71.25,
+        "cold_prompt_tokens": 65560
+      }
+    },
+    "M256-DS": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 26.5458,
+        "warm_ttft_s": 1.6813,
+        "warm_decode_tps": 188.78,
+        "cold_prompt_tokens": 131027
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 9.629,
+        "warm_ttft_s": 1.5965,
+        "warm_decode_tps": 204.46,
+        "cold_prompt_tokens": 32776
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 13.3074,
+        "warm_ttft_s": 1.4812,
+        "warm_decode_tps": 211.24,
+        "cold_prompt_tokens": 65553
+      }
+    },
+    "M256-QW": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 112.4264,
+        "warm_ttft_s": 4.4512,
+        "warm_decode_tps": 89.48,
+        "cold_prompt_tokens": 131084
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 26.7034,
+        "warm_ttft_s": 4.1835,
+        "warm_decode_tps": 99.35,
+        "cold_prompt_tokens": 32808
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 54.5204,
+        "warm_ttft_s": 4.2303,
+        "warm_decode_tps": 94.62,
+        "cold_prompt_tokens": 65555
+      }
+    },
+    "S128-QW": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 73.2655,
+        "warm_ttft_s": 3.0772,
+        "warm_decode_tps": 95.07,
+        "cold_prompt_tokens": 131084
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 16.5728,
+        "warm_ttft_s": 2.7041,
+        "warm_decode_tps": 93.2,
+        "cold_prompt_tokens": 32910
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 34.1927,
+        "warm_ttft_s": 2.8337,
+        "warm_decode_tps": 96.22,
+        "cold_prompt_tokens": 65660
+      }
+    },
+    "S128-INK": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 97.556,
+        "warm_ttft_s": 117.7679,
+        "warm_decode_tps": 50.56,
+        "cold_prompt_tokens": 131140
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 23.5874,
+        "warm_ttft_s": 11.108,
+        "warm_decode_tps": 72.83,
+        "cold_prompt_tokens": 32776
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 34.0398,
+        "warm_ttft_s": 47.5675,
+        "warm_decode_tps": 65.13,
+        "cold_prompt_tokens": 65645
+      }
+    },
+    "S128-QW-CTRL": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 483.3907,
+        "warm_ttft_s": 28.1822,
+        "warm_decode_tps": 29.24,
+        "cold_prompt_tokens": 131084
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 73.0844,
+        "warm_ttft_s": 14.7727,
+        "warm_decode_tps": 40.76,
+        "cold_prompt_tokens": 32808
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 177.2108,
+        "warm_ttft_s": 19.5679,
+        "warm_decode_tps": 34.06,
+        "cold_prompt_tokens": 65555
+      }
+    },
+    "S128-DS-SSD": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 3179.3841,
+        "warm_ttft_s": 113.0015,
+        "warm_decode_tps": 6.93,
+        "cold_prompt_tokens": 131109
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 1608.3463,
+        "warm_ttft_s": 158.8961,
+        "warm_decode_tps": 5.38,
+        "cold_prompt_tokens": 32858
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 1654.3097,
+        "warm_ttft_s": 102.9185,
+        "warm_decode_tps": 6.49,
+        "cold_prompt_tokens": 65553
+      }
+    },
+    "C256-DS": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 482.5709,
+        "warm_ttft_s": 20.4856,
+        "warm_decode_tps": 16.44,
+        "cold_prompt_tokens": 131109
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 113.509,
+        "warm_ttft_s": 13.4457,
+        "warm_decode_tps": 17.77,
+        "cold_prompt_tokens": 32858
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 221.9164,
+        "warm_ttft_s": 14.8697,
+        "warm_decode_tps": 17.38,
+        "cold_prompt_tokens": 65553
+      }
+    },
+    "C256-GLM": {
+      "131072": {
+        "status": "measured",
+        "cold_ttft_s": 1519.0014,
+        "warm_ttft_s": 87.7631,
+        "warm_decode_tps": 13.36,
+        "cold_prompt_tokens": 131019
+      },
+      "262144": {
+        "status": "unsupported_context_headroom"
+      },
+      "32768": {
+        "status": "measured",
+        "cold_ttft_s": 161.4009,
+        "warm_ttft_s": 35.2875,
+        "warm_decode_tps": 19.44,
+        "cold_prompt_tokens": 32713
+      },
+      "65536": {
+        "status": "measured",
+        "cold_ttft_s": 472.1409,
+        "warm_ttft_s": 52.5346,
+        "warm_decode_tps": 17.18,
+        "cold_prompt_tokens": 65560
+      }
+    }
+  },
+  "pairs": {
+    "cluster": {
+      "group": "cluster",
+      "arm": "C256-DS",
+      "tasks": 2,
+      "solved": 2,
+      "pair_wall_s": 1934.7177810668945,
+      "launch_difference_s": 1177.3686273097992,
+      "overlap_s": 0,
+      "memory_gate_passed": true,
+      "transport_complete": true
+    },
+    "mac": {
+      "group": "mac",
+      "arm": "M256-DS",
+      "tasks": 2,
+      "solved": 2,
+      "pair_wall_s": 203.69918608665466,
+      "launch_difference_s": 30.05810308456421,
+      "overlap_s": 148.5883288383484,
+      "memory_gate_passed": true,
+      "transport_complete": true
+    },
+    "independent": {
+      "group": "independent",
+      "arm": "S128-INK",
+      "tasks": 2,
+      "solved": 2,
+      "pair_wall_s": 265.5683488845825,
+      "launch_difference_s": 0.0016472339630126953,
+      "overlap_s": 206.90444207191467,
+      "memory_gate_passed": true,
+      "transport_complete": true
+    }
+  },
+  "power": {
+    "M256-GLM": {
+      "load_w": 39.40944807999018,
+      "wh_per_task": 14.076974800514492,
+      "energy_wh": 84.46184880308695,
+      "active_peak_w": 248.347,
+      "solved_in_energy_sample": 6,
+      "task_intervals_sampled": 8,
+      "idle_w": 1.371625
+    },
+    "M256-DS": {
+      "load_w": 91.17702234907323,
+      "wh_per_task": 5.3105126503211695,
+      "energy_wh": 31.86307590192702,
+      "active_peak_w": 190.344,
+      "solved_in_energy_sample": 6,
+      "task_intervals_sampled": 8,
+      "idle_w": 1.368375
+    },
+    "M256-QW": {
+      "load_w": 75.00627994820805,
+      "wh_per_task": 11.244395294969314,
+      "energy_wh": 22.488790589938628,
+      "active_peak_w": 205.189,
+      "solved_in_energy_sample": 2,
+      "task_intervals_sampled": 4,
+      "idle_w": 1.372875
+    },
+    "S128-QW": {
+      "load_w": 100.04142151820406,
+      "wh_per_task": 8.376445222265053,
+      "energy_wh": 50.258671333590314,
+      "active_peak_w": 127.663,
+      "solved_in_energy_sample": 6,
+      "task_intervals_sampled": 8,
+      "idle_w": 14.5305
+    },
+    "S128-INK": {
+      "load_w": 99.80608307473962,
+      "wh_per_task": 9.54180853645896,
+      "energy_wh": 66.79265975521272,
+      "active_peak_w": 128.553,
+      "solved_in_energy_sample": 7,
+      "task_intervals_sampled": 8,
+      "idle_w": 16.2295
+    },
+    "S128-QW-CTRL": {
+      "load_w": 96.63846886272195,
+      "wh_per_task": 35.360516876679384,
+      "energy_wh": 106.08155063003815,
+      "active_peak_w": 128.311,
+      "solved_in_energy_sample": 3,
+      "task_intervals_sampled": 4,
+      "idle_w": 13.3525
+    },
+    "S128-DS-SSD": {
+      "load_w": 54.688117763551524,
+      "wh_per_task": 100.43499355544877,
+      "energy_wh": 301.3049806663463,
+      "active_peak_w": 120.115,
+      "solved_in_energy_sample": 3,
+      "task_intervals_sampled": 4,
+      "idle_w": 14.20775
+    },
+    "C256-DS": {
+      "load_w": 192.00859672451023,
+      "wh_per_task": 78.76426267136942,
+      "energy_wh": 630.1141013709554,
+      "active_peak_w": 232.978,
+      "solved_in_energy_sample": 8,
+      "task_intervals_sampled": 8,
+      "idle_w": 26.014375
+    },
+    "C256-GLM": {
+      "load_w": 175.4658429878977,
+      "wh_per_task": 118.11481894462814,
+      "energy_wh": 708.6889136677688,
+      "active_peak_w": 246.228,
+      "solved_in_energy_sample": 6,
+      "task_intervals_sampled": 8,
+      "idle_w": 26.374499999999998
+    }
+  },
+  "interconnect": {
+    "ethernet": {
+      "measured_gbps": 13.34886153133406,
+      "retransmits": 0,
+      "status": "measured",
+      "errors": "0 iperf3 retransmits",
+      "inference_link_counter_deltas": [
+        {
+          "rx_crc_errors": 0,
+          "rx_errors": 0,
+          "rx_missed_errors": -47098,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "tx_dropped": 0
+        },
+        {
+          "rx_crc_errors": 0,
+          "rx_errors": 0,
+          "rx_missed_errors": -11781,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "tx_dropped": 0
+        }
+      ],
+      "rungs": {
+        "65536": {
+          "status": "measured",
+          "cold_ttft_s": 228.2812,
+          "warm_ttft_s": 15.0347,
+          "warm_decode_tps": 17.27,
+          "cold_prompt_tokens": 65553
+        },
+        "131072": {
+          "status": "measured",
+          "cold_ttft_s": 482.7713,
+          "warm_ttft_s": 20.5509,
+          "warm_decode_tps": 16.37,
+          "cold_prompt_tokens": 131109
+        }
+      }
+    },
+    "usb4": {
+      "measured_gbps": 15.270751962670918,
+      "retransmits": 3,
+      "status": "measured",
+      "errors": "Primary at 8 Gb/s. 0 iperf3 retransmits and no added interface errors. The 64K rung hit a tensor-parallel prefill synchronization timeout. The 128K rung returned HTTP 500 after the worker sync send failed. Warm retry at 8 Gb/s. 3 iperf3 retransmits.",
+      "inference_link_counter_deltas": [
+        {
+          "rx_crc_errors": 0,
+          "rx_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "tx_dropped": 0
+        },
+        {
+          "rx_crc_errors": 0,
+          "rx_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "tx_dropped": 0
+        }
+      ],
+      "rungs": {
+        "65536": {
+          "status": "measured",
+          "cold_ttft_s": 196.2605,
+          "warm_ttft_s": 13.2048,
+          "warm_decode_tps": 16.12,
+          "cold_prompt_tokens": 65553
+        },
+        "131072": {
+          "status": "measured",
+          "cold_ttft_s": 427.4684,
+          "warm_ttft_s": 19.0397,
+          "warm_decode_tps": 15.43,
+          "cold_prompt_tokens": 131109
+        }
+      },
+      "pace_gbps": 8,
+      "trial": "warm_retry",
+      "attempts": [
+        {
+          "measured_gbps": 15.26545425668183,
+          "retransmits": 0,
+          "status": "application_failed",
+          "errors": "0 iperf3 retransmits and no added interface errors. The 64K rung hit a tensor-parallel prefill synchronization timeout. The 128K rung returned HTTP 500 after the worker sync send failed.",
+          "inference_link_counter_deltas": [
+            {
+              "rx_crc_errors": 0,
+              "rx_errors": 0,
+              "rx_missed_errors": 0,
+              "rx_dropped": 0,
+              "tx_errors": 0,
+              "tx_dropped": 0
+            },
+            {
+              "rx_crc_errors": 0,
+              "rx_errors": 0,
+              "rx_missed_errors": 0,
+              "rx_dropped": 0,
+              "tx_errors": 0,
+              "tx_dropped": 0
+            }
+          ],
+          "rungs": {
+            "65536": {
+              "status": "incomplete_or_failed_contract"
+            },
+            "131072": {
+              "status": "incomplete_or_failed_contract"
+            }
+          },
+          "pace_gbps": 8,
+          "trial": "primary"
+        },
+        {
+          "measured_gbps": 15.270751962670918,
+          "retransmits": 3,
+          "status": "measured",
+          "errors": "3 iperf3 retransmits",
+          "inference_link_counter_deltas": [
+            {
+              "rx_crc_errors": 0,
+              "rx_errors": 0,
+              "rx_missed_errors": 0,
+              "rx_dropped": 0,
+              "tx_errors": 0,
+              "tx_dropped": 0
+            },
+            {
+              "rx_crc_errors": 0,
+              "rx_errors": 0,
+              "rx_missed_errors": 0,
+              "rx_dropped": 0,
+              "tx_errors": 0,
+              "tx_dropped": 0
+            }
+          ],
+          "rungs": {
+            "65536": {
+              "status": "measured",
+              "cold_ttft_s": 196.2605,
+              "warm_ttft_s": 13.2048,
+              "warm_decode_tps": 16.12,
+              "cold_prompt_tokens": 65553
+            },
+            "131072": {
+              "status": "measured",
+              "cold_ttft_s": 427.4684,
+              "warm_ttft_s": 19.0397,
+              "warm_decode_tps": 15.43,
+              "cold_prompt_tokens": 131109
+            }
+          },
+          "pace_gbps": 8,
+          "trial": "warm_retry"
+        }
+      ]
+    }
+  }
+}

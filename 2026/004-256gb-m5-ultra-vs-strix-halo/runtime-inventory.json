@@ -1,0 +1,235 @@
+{
+  "release_check_date_utc": "2026-12-03",
+  "state": "verified_T1_recipe_selection",
+  "based_on": "e9ac200",
+  "fixture": {
+    "commit": "c11c82542af14127bbf1004f6ae510e69857e818",
+    "suite": "Episode 003 Waypoint AG-01 through AG-08",
+    "pi": "1.6.1",
+    "podman_image": "sha256:9da1efe729195eaafabb34438d32245da814180f3f4b3bdec33f6a4f74f112f5",
+    "seed": 42,
+    "sandbox_network": "none",
+    "ds4_prompt_calibration": {
+      "method": "Model publisher tokenizer without chat framing. Measured provider prompt counts govern admissions.",
+      "tokenizer_revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "tokenizer_sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+      "tokenizers_wheel": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "tokenizers_wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+    }
+  },
+  "candidate_runtimes": {
+    "omlx": {
+      "version": "0.8.5",
+      "revision": "318f6c65e",
+      "source": "https://github.com/jundot/omlx/releases/tag/v0.8.5",
+      "macos_dmg_sha256": "fde2a188deaf4d80ba17a3c1d40723a05db0f90b07a33ddaa030c58d1bd49e39",
+      "upgrade_reason": "The stable release shipped during preflight and includes a fix for parking DeepSeek V4 DSpark without rebuilding its cache."
+    },
+    "llama.cpp": {
+      "stable_checked": "v1.1.0",
+      "candidate": "b12973",
+      "revision": "59b716523",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12973",
+      "macos_arm64_sha256": "532a020383a8f6a6431a5ea84bf8c65e5cfa8e6be6a89d1f6ef40d5a283b366e",
+      "rocm_10_x64_sha256": "216f580f73752de2696061f605bb90b8f576b78abbbeb2890f10db3b713d610b",
+      "upgrade_reason": "Includes the RPC allocation size cache fix; the two matched Qwen arms replay admission with the same build used for GLM.",
+      "rocm_runtime_container": "sha256:3c4ceb7d087c528ac73cf8bb0f271c676c4e78cbe3dc07ffc8f22047dae6aec2",
+      "rocm_device_preflight": "The bare release binary listed no GPU without the ROCm libraries. With the pinned ROCm 10 toolbox libraries, both Strix Halo hosts listed ROCm0. The earlier CPU-only Qwen smoke was excluded."
+    },
+    "halogen": {
+      "candidate": "0.20.7",
+      "newer_checked": "0.21.0",
+      "source": "https://github.com/peonist-ai/halogen-flash-server/blob/v0.21.0/CHANGELOG.md",
+      "candidate_reason": "Published Flash Next incumbent. The 0.21.0 release notes describe the same Flash Next engine and speed."
+    },
+    "loom": {
+      "candidate": "0.3.0",
+      "revision": "e2c41a720363",
+      "source": "https://github.com/ROCm/hrx-system/releases/tag/v0.3.0",
+      "toolbox_manifest": "sha256:f10414fb49aac89250bbe78cf5f5f833fb835b5ab955de7e617b7abe41b92673",
+      "known_dspark_package": "18d384b41225b0442ddb0fb3686a4bcaab414480",
+      "newer_package_checked": "d46af6580aedf78ceb101ab167c3fa1f644dabb1"
+    },
+    "ds4": {
+      "candidate_manifest": "sha256:3c4ceb7d087c528ac73cf8bb0f271c676c4e78cbe3dc07ffc8f22047dae6aec2",
+      "source": "https://github.com/kyuz0/ds4/blob/main-gfx1151/docs/CLUSTERING_ROCM.md",
+      "backend": "ROCm 10"
+    },
+    "gufo": {
+      "checked": "0.39.0",
+      "source": "https://github.com/gufo-org/gufo/releases/tag/v0.39.0",
+      "scope": "Alternative runtime. The registered Looped Transformer contender uses Loom and the 128 GB incumbent uses Halogen."
+    }
+  },
+  "candidate_checkpoints": {
+    "deepseek_mlx": {
+      "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ2e-mtp",
+      "revision": "411a8514ad6aacba2b79edc2c83f3bb29096be59",
+      "recipe": "Latest refined oQ2e quant with SSD Engram and embedded MTP. The publisher reports 177.31 GiB of non-Engram tensors.",
+      "reused_engram_shards": {
+        "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp",
+        "revision": "8080db68c4d9323ad69e0e8c2496b0d673a336bc",
+        "files": [
+          "model-00001-of-00045.safetensors",
+          "model-00002-of-00045.safetensors"
+        ],
+        "verification": "The published oQ2e and oQ4e SHA-256 values match for both Engram shards. The local oQ4e source files were verified before staging copy-on-write clones."
+      }
+    },
+    "deepseek_ds4": {
+      "source": "https://huggingface.co/kyuz0/deepseek-v4.1-flash-gguf",
+      "revision": "20408f699619df7071aa7cda6034e9cef5bf804b",
+      "file": "DeepSeek-V4.1-Flash-1017-Q2.gguf",
+      "bytes": 365713686528,
+      "sha256": "5365629079214ff28becbbab7c0900ef9865b79c0f0c64d951924bb362ae5b67"
+    },
+    "shared_glm_rejected": {
+      "source": "https://huggingface.co/kyuz0/GLM-5.3-Flash-Mixed-Q2-Q4-GGUF",
+      "revision": "6ec5f33b8ac7146756bde992b43e82735b5702cb",
+      "file": "GLM-5.3-Flash-Q4K-Base-Q2-Experts-L03-28.gguf",
+      "bytes": 137876301120,
+      "sha256": "355ebc688de633c82838c37cd6bd0b4f840cdc711e713d867dc481c8165f391d",
+      "admission": "Rejected by llama.cpp b12969 on Metal. Metadata overrides reached tensor loading, where blk.0.attn_q_a_norm.weight was absent under the required name."
+    },
+    "shared_glm_current": {
+      "source": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+      "revision": "a38483c8cd5df544f53d70fb281afe97369d5ab6",
+      "target": "UD-IQ4_XS",
+      "bytes": 156822111200,
+      "reason": "Same GLM checkpoint family with the standard tensor schema, targeted as the identical Metal and ROCm RPC control. Candidate pending T1."
+    },
+    "shared_qwen": {
+      "source": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+      "target": "UD-IQ4_XS",
+      "drafter": "MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf"
+    }
+  },
+  "hardware_readback": {
+    "mac_studio": {
+      "macos": "27.2",
+      "build": "26B118",
+      "physical_ram_bytes": 549755813888,
+      "observed_wired_limit_mib": 498073,
+      "qualification_wired_limit_mib": 245760,
+      "rss_and_footprint_gate_bytes": 253403070464
+    },
+    "strix_halo_1": {
+      "kernel": "7.3.4-300.fc45.x86_64",
+      "os_available_ram_bytes": 132556492800,
+      "amdgpu_gttsize_mib": 126976,
+      "ttm_pages_limit": 32505856,
+      "bios_version": "1.13",
+      "thunderbolt_nvm_versions": [
+        "61.83"
+      ]
+    },
+    "strix_halo_2": {
+      "kernel": "7.3.4-300.fc45.x86_64",
+      "os_available_ram_bytes": 132557127680,
+      "amdgpu_gttsize_mib": 126976,
+      "ttm_pages_limit": 32505856,
+      "bios_version": "1.13",
+      "thunderbolt_nvm_versions": [
+        "61.83"
+      ]
+    }
+  },
+  "block_3_usb4": {
+    "negotiated_link_gbps_each_direction": 80,
+    "mtu_bytes": 1500,
+    "pacing_gbps_each_direction": 8,
+    "fallback_pacing_gbps_each_direction": 7,
+    "fallback_trigger": "New interface errors or drops during the 8 Gb/s inference ladder",
+    "usb4_iperf_seconds": 120,
+    "ethernet_iperf_seconds": 20,
+    "restored_root_queue": "fq_codel 0:",
+    "boot_after_handoff": "Original Fedora 45 7.3.4-300.fc45.x86_64 on both nodes"
+  },
+  "capacity_commands": {
+    "mac_apply": "sudo sysctl iogpu.wired_limit_mb=245760",
+    "mac_readback": "sysctl -n iogpu.wired_limit_mb; sysctl vm.swapusage",
+    "mac_restore": "sudo sysctl iogpu.wired_limit_mb=498073",
+    "strix_gtt_readback": "sudo -n cat /sys/module/amdgpu/parameters/gttsize",
+    "strix_ttm_readback": "cat /sys/module/ttm/parameters/pages_limit"
+  },
+  "measurement_transport": "Controller-to-listener and controller-to-worker OpenSSH loopback forwarding. Management SSH paths switched to the existing backup route after a direct-link outage.",
+  "ssd_t1_tuning": {
+    "smokes": [
+      {
+        "ssd_expert_cache_gib": 64,
+        "smoke_wall_s": 599.5459650060002,
+        "time_to_first_generated_token_s": 434.75453479600037,
+        "peak_gtt_gib": 78.86923217773438,
+        "solved": true
+      },
+      {
+        "ssd_expert_cache_gib": 76,
+        "smoke_wall_s": 374.9534234120001,
+        "time_to_first_generated_token_s": 259.5408939100016,
+        "peak_gtt_gib": 90.86923217773438,
+        "solved": true
+      }
+    ],
+    "selected_expert_cache_gib": 76
+  },
+  "campaign_window_utc": {
+    "started_at": "2026-12-03T22:05:14Z",
+    "evidence_through": "2026-12-05T06:26:54Z"
+  },
+  "release_recheck_before_freeze": {
+    "checked_at_utc": "2026-12-04T06:22:10Z",
+    "runtimes": {
+      "oMLX": {
+        "source": "https://github.com/jundot/omlx/releases",
+        "public_tags": [
+          "v0.8.5",
+          "v0.8.5rc2",
+          "v0.8.5rc1",
+          "v0.8.5.dev1",
+          "v0.8.4"
+        ]
+      },
+      "llama.cpp": {
+        "source": "https://github.com/ggml-org/llama.cpp/releases",
+        "public_tags": [
+          "b12973",
+          "b12972",
+          "b12971",
+          "b12969",
+          "b12966"
+        ]
+      },
+      "Halogen": {
+        "source": "https://github.com/peonist-ai/halogen-flash-server/tags",
+        "public_tags": [
+          "v0.21.0",
+          "v0.20.7",
+          "v0.20.6",
+          "v0.20.5",
+          "v0.20.4"
+        ]
+      },
+      "Loom": {
+        "source": "https://github.com/ROCm/hrx-system/releases",
+        "public_tags": [
+          "v0.3.0",
+          "v0.3.0rc1",
+          "v0.2.0",
+          "v0.2.0rc1",
+          "v0.1.0"
+        ]
+      },
+      "Gufo": {
+        "source": "https://github.com/gufo-org/gufo/releases",
+        "public_tags": [
+          "v0.39.0",
+          "v0.38.1",
+          "v0.38.0",
+          "v0.37.0",
+          "v0.36.0"
+        ]
+      }
+    }
+  }
+}

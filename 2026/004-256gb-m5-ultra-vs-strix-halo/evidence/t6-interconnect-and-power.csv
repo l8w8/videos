@@ -1,0 +1,13 @@
+arm,link,trial,pace_gbps,measured_gbps,errors,status,cold_128k_s,warm_decode_tps,idle_w,load_w,active_peak_w,energy_wh,wh_per_task,solved_in_energy_sample,task_intervals_sampled
+M256-GLM,,,,,,,,,1.371625,39.40944807999018,248.347,84.46184880308695,14.076974800514492,6,8
+M256-DS,,,,,,,,,1.368375,91.17702234907323,190.344,31.86307590192702,5.3105126503211695,6,8
+M256-QW,,,,,,,,,1.372875,75.00627994820805,205.189,22.488790589938628,11.244395294969314,2,4
+S128-QW,,,,,,,,,14.5305,100.04142151820406,127.663,50.258671333590314,8.376445222265053,6,8
+S128-INK,,,,,,,,,16.2295,99.80608307473962,128.553,66.79265975521272,9.54180853645896,7,8
+S128-QW-CTRL,,,,,,,,,13.3525,96.63846886272195,128.311,106.08155063003815,35.360516876679384,3,4
+S128-DS-SSD,,,,,,,,,14.20775,54.688117763551524,120.115,301.3049806663463,100.43499355544877,3,4
+C256-DS,,,,,,,,,26.014375,192.00859672451023,232.978,630.1141013709554,78.76426267136942,8,8
+C256-GLM,,,,,,,,,26.374499999999998,175.4658429878977,246.228,708.6889136677688,118.11481894462814,6,8
+,ethernet,,,13.34886153133406,"0 iperf3 retransmits. Counter decreases make those inference deltas indeterminate (node 1 rx_missed_errors fell by 47098, node 2 rx_missed_errors fell by 11781)",measured,482.7713,16.37,,,,,,,
+,usb4,primary,8,15.26545425668183,0 iperf3 retransmits and no added interface errors. The 64K rung hit a tensor-parallel prefill synchronization timeout. The 128K rung returned HTTP 500 after the worker sync send failed.,application_failed,,,,,,,,,
+,usb4,warm_retry,8,15.270751962670918,3 iperf3 retransmits,measured,427.4684,15.43,,,,,,,

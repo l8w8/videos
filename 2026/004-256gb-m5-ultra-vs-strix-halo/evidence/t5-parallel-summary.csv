@@ -1,0 +1,4 @@
+group,arm,tasks,solved,pair_wall_s,launch_difference_s,overlap_s,memory_gate_passed,transport_complete
+cluster,C256-DS,2,2,1934.7177810668945,1177.3686273097992,0,True,True
+mac,M256-DS,2,2,203.69918608665466,30.05810308456421,148.5883288383484,True,True
+independent,S128-INK,2,2,265.5683488845825,0.0016472339630126953,206.90444207191467,True,True
