@@ -1,10 +1,10 @@
 # 004 - 128GB vs 256GB vs 512GB Local AI: Mac Studio vs Strix Halo
 
-Companion dataset, memory-cap receipts, and turn-level measurements for Episode 004 on [`l8w8` (@l8w8ai)](https://www.youtube.com/@l8w8ai) **[Launching on @l8w8ai (13:04)](https://www.youtube.com/@l8w8ai)** *(earlier episodes: [Episode 001 (22 setups)](../001-m5-ultra-22-setup-comparison/) · [Watch Ep 001](https://youtu.be/vF-LUF6kPsE) | [Episode 002 (+63% Native MTP)](../002-m5-ultra-mtp-engine-updates/) · [Watch Ep 002](https://youtu.be/cEOhoBGDTeM) | [Episode 003 (512K Coding Agents)](../003-m5-ultra-coding-agents-512k/) · [Watch Ep 003](https://youtu.be/Mr9sj51ccoE))*.
+Companion dataset, memory-cap receipts, and turn-level measurements for Episode 004 on [`l8w8` (@l8w8ai)](https://www.youtube.com/@l8w8ai) **[Watch on YouTube (13:04)](https://youtu.be/gXX3y3wonzg)** *(earlier episodes: [Episode 001 (22 setups)](../001-m5-ultra-22-setup-comparison/) · [Watch Ep 001](https://youtu.be/vF-LUF6kPsE) | [Episode 002 (+63% Native MTP)](../002-m5-ultra-mtp-engine-updates/) · [Watch Ep 002](https://youtu.be/cEOhoBGDTeM) | [Episode 003 (512K Coding Agents)](../003-m5-ultra-coding-agents-512k/) · [Watch Ep 003](https://youtu.be/Mr9sj51ccoE))*.
 
 `l8w8 - Local AI to own your data`
 
-[![128GB vs 256GB vs 512GB Local AI: Mac Studio vs Strix Halo](charts/thumbnail-youtube.png)](https://www.youtube.com/@l8w8ai)
+[![128GB vs 256GB vs 512GB Local AI: Mac Studio vs Strix Halo](charts/thumbnail-youtube.png)](https://youtu.be/gXX3y3wonzg)
 
 Do you really need a `$22,800` (`€25,600` incl. VAT in Europe, 2 TB SSD) Mac Studio M5 Ultra 512 GB for local coding agents? I ran the exact same **8 offline Python and TypeScript multi-file tasks** on the MIT Waypoint repository from [Episode 003](../003-m5-ultra-coding-agents-512k/) (Pi 1.6.1 harness, fixed seed `42`, hidden acceptance tests) across three lower-cost hardware tiers:
 - **1x AMD Strix Halo 128 GB Solo** (MinisForum MS-S1 MAX, 2 TB NVMe, `~$4,000` / `€4,300` incl. VAT)

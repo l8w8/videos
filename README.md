@@ -41,7 +41,7 @@ Reproducible local-AI benchmarks, exact runtime flags, pinned checksums, and raw
 | 001 | 2026-11 | Local AI - Apple Silicon | 512GB Mac Studio M5 Ultra: My 22-Setup Local AI Test Run | [Watch (12:24)](https://youtu.be/vF-LUF6kPsE) | [`2026/001-m5-ultra-22-setup-comparison/`](2026/001-m5-ultra-22-setup-comparison/) (`1,760` CSV rows) |
 | 002 | 2026-11 | Local AI - Apple Silicon | 512GB Mac Studio M5 Ultra: Making Local AI 63% Faster (DeepSeek & GLM) | [Watch (11:31)](https://youtu.be/cEOhoBGDTeM) | [`2026/002-m5-ultra-mtp-engine-updates/`](2026/002-m5-ultra-mtp-engine-updates/) (`640+` CSV rows) |
 | 003 | 2026-12 | Local AI - Coding Agents | Mac Studio M5 Ultra 512GB: Local Coding Agents at 512K Context | [Watch (9:43)](https://youtu.be/Mr9sj51ccoE) | [`2026/003-m5-ultra-coding-agents-512k/`](2026/003-m5-ultra-coding-agents-512k/) (MIT fixture, grading & 38 evidence files) |
-| 004 | 2026-12 | Local AI - Hardware Tiers | 128GB vs 256GB vs 512GB Local AI: Mac Studio vs Strix Halo | [Launching on @l8w8ai (13:04)](https://www.youtube.com/@l8w8ai) | [`2026/004-256gb-m5-ultra-vs-strix-halo/`](2026/004-256gb-m5-ultra-vs-strix-halo/) (66 tasks, 8 charts, memory-cap & power CSVs) |
+| 004 | 2026-12 | Local AI - Hardware Tiers | 128GB vs 256GB vs 512GB Local AI: Mac Studio vs Strix Halo | [Watch on YouTube (13:04)](https://youtu.be/gXX3y3wonzg) | [`2026/004-256gb-m5-ultra-vs-strix-halo/`](2026/004-256gb-m5-ultra-vs-strix-halo/) (66 tasks, 8 charts, memory-cap & power CSVs) |
 
 ## Technical Notes
 
